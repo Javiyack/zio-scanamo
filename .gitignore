@@ -1,0 +1,14 @@
+.history
+.metals
+.vscode
+.bloop
+.DS_Store
+target
+.idea
+*.iml
+out
+*.class
+*.log
+*.jar
+*.war
+*.zip
