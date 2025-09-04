@@ -43,9 +43,9 @@ trait PerformanceCacheRepo {
     pc: PerformanceCache,
     updatedBy: String,
     updatedAtMillis: Long
-  ): ZIO[Any, Throwable, Unit]
+  ): ZIO[Any, Throwable, PerformanceCache]
 }
 
 trait PerformanceCacheService {
-  def upsert(pc: PerformanceCache, updatedBy: String, updatedAtMillis: Long): ZIO[Any, Throwable, Unit]
+  def upsert(pc: PerformanceCache, updatedBy: String, updatedAtMillis: Long): ZIO[Any, Throwable, PerformanceCache]
 }

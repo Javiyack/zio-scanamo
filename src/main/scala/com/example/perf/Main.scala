@@ -13,7 +13,7 @@ object Main extends ZIOAppDefault {
       client <- dynamoClient
   repo    = new DynamoPerformanceCacheRepo(client)
       svc     = new PerformanceCacheServiceLive(repo)
-      _      <- svc.upsert(
+      updated <- svc.upsert(
                   PerformanceCache(
                     dispatch_unit_interval_id = "a8db...",
                     metered_values = Some(100L),
@@ -26,6 +26,7 @@ object Main extends ZIOAppDefault {
                   updatedBy = "INTERVAL_WORKER",
                   updatedAtMillis = java.lang.System.currentTimeMillis()
                 )
+      _ <- zio.Console.printLine(s"Updated item: $updated")
     } yield ()
   }
 }

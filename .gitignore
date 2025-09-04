@@ -3,6 +3,7 @@
 .vscode
 .bloop
 .DS_Store
+metals.*
 target
 .idea
 *.iml

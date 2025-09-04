@@ -25,7 +25,7 @@ final class DynamoPerformanceCacheRepo(
       pc: PerformanceCache,
       updatedBy: String,
       updatedAtMillis: Long
-  ): ZIO[Any, Throwable, Unit] = ZIO.attempt {
+  ): ZIO[Any, Throwable, PerformanceCache] = ZIO.attempt {
     val pk = "dispatch_unit_interval_id" === pc.dispatch_unit_interval_id
 
   // Build update expression – this will also create the item if it doesn't exist
@@ -41,7 +41,12 @@ final class DynamoPerformanceCacheRepo(
 
     val updateExpr = updates.reduceLeft(_ and _)
 
-  scanamo.exec(table.update(pk, updateExpr))
-    ()
+    // Execute update then fetch the final state
+    scanamo.exec(table.update(pk, updateExpr))
+    scanamo.exec(table.get(pk)) match {
+      case Some(Right(item)) => item
+      case Some(Left(err))   => throw new RuntimeException(s"Failed to read item after update: $err")
+      case None              => throw new RuntimeException("Item not found after update")
+    }
   }
 }
